@@ -35,8 +35,21 @@ opponent's best. Counting stones are ringed in amber.
   generated click sounds, no files loaded from the network)
 - `screenshots/` — real renders of the game (aiming, a crowded house,
   sweeping, end-of-end scoring)
-- `main.ts` — entry-point notes for the submission bundle
+- `main.ts` — Node 22 hand-in entry point (see below)
+- `vendor/makefun-game.ts` — make.fun kit library, copied unchanged
+  (sha256 `dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129`);
+  the only non-original file in the entry, and not part of the game
 - `LICENSE` — MIT
 
 Screenshot states can be reproduced with `game/index.html?demo=aim`,
 `?demo=house`, `?demo=sweep` and `?demo=score`.
+
+## Handing the entry in (make.fun)
+
+`main.ts` copies `game/` and `screenshots/` to the output directory and
+writes `dossier.json` using `buildDossier` from `vendor/makefun-game.ts` —
+the same library the scorer re-runs to verify the dossier byte for byte.
+
+```
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
